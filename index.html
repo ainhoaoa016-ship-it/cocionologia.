@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cocinología - Blog de Ainhoa ✨</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/marked/4.3.0/marked.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #F0F7FF;
+            color: #1E3A5F;
+        }
+        .chibi-shadow {
+            box-shadow: 0 10px 25px -5px rgba(56, 189, 248, 0.3);
+        }
+        .scan-line {
+            height: 4px;
+            background: #38bdf8;
+            box-shadow: 0 0 15px #38bdf8;
+            position: absolute;
+            width: 100%;
+            animation: scan 3s ease-in-out infinite;
+        }
+        @keyframes scan {
+            0%, 100% { top: 10%; opacity: 0.3; }
+            50% { top: 90%; opacity: 1; }
+        }
+        .modal-open { overflow: hidden; }
+        .card-hover:hover { transform: translateY(-8px); transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
+        .section-content { animation: fadeIn 0.6s ease-out; }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .custom-scrollbar::-webkit-scrollbar { width: 6px; }
+        .custom-scrollbar::-webkit-scrollbar-track { background: #f1f1f1; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: #bae6fd; border-radius: 10px; }
+        
+        /* Estilos para el markdown de Gemini */
+        .ai-response-content h1, .ai-response-content h2, .ai-response-content h3 { font-weight: 800; color: #0c4a6e; margin-top: 1rem; margin-bottom: 0.5rem; }
+        .ai-response-content p { margin-bottom: 0.75rem; line-height: 1.6; }
+        .ai-response-content ul { list-style-type: disc; padding-left: 1.5rem; margin-bottom: 1rem; }
+        .ai-response-content li { margin-bottom: 0.25rem; }
+    </style>
+</head>
+<body class="pb-24 md:pb-0">
+
+    <!-- HEADER -->
+    <header class="sticky top-0 z-50 bg-white/90 backdrop-blur-md border-b border-sky-100 px-6 py-4 shadow-sm">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <div class="flex items-center gap-3 cursor-pointer group" onclick="showSection('home')">
+                <div class="bg-sky-500 p-2 rounded-2xl shadow-lg shadow-sky-200 group-hover:rotate-12 transition-transform">
+                    <i data-lucide="utensils" class="text-white"></i>
+                </div>
+                <h1 class="text-2xl font-extrabold tracking-tighter italic text-sky-900">COCINOLOGÍA</h1>
+            </div>
+            <nav class="hidden md:flex gap-10">
+                <button onclick="showSection('home')" class="nav-link font-bold uppercase text-[10px] tracking-[0.2em] text-sky-300 hover:text-sky-600 transition-colors">Inicio</button>
+                <button onclick="showSection('recipes')" class="nav-link font-bold uppercase text-[10px] tracking-[0.2em] text-sky-300 hover:text-sky-600 transition-colors">Recetas</button>
+                <button onclick="showSection('travel')" class="nav-link font-bold uppercase text-[10px] tracking-[0.2em] text-sky-300 hover:text-sky-600 transition-colors">Viajes</button>
+                <button onclick="showSection('about')" class="nav-link font-bold uppercase text-[10px] tracking-[0.2em] text-sky-300 hover:text-sky-600 transition-colors">Ainhoa</button>
+            </nav>
+            <div class="flex items-center gap-4">
+                <button class="p-2 text-sky-400 hover:text-sky-600"><i data-lucide="sparkles"></i></button>
+                <div class="w-10 h-10 rounded-full bg-sky-100 border-2 border-white shadow-sm overflow-hidden">
+                    <img src="https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=100&q=80" alt="Ainhoa">
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-6 py-8">
+        
+        <!-- SECTION: HOME -->
+        <section id="home" class="section-content space-y-16">
+            <div class="relative rounded-[3rem] overflow-hidden aspect-[16/8] md:aspect-[21/8] shadow-2xl border-4 border-white">
+                <img src="https://images.unsplash.com/photo-1493770348161-369560ae357d?auto=format&fit=crop&w=1200&q=80" class="w-full h-full object-cover">
+                <div class="absolute inset-0 bg-gradient-to-r from-sky-950/90 via-sky-900/30 to-transparent flex flex-col justify-center p-8 md:p-20">
+                    <span class="bg-sky-400 text-white px-4 py-1.5 rounded-full text-[10px] font-black uppercase tracking-widest mb-6 w-fit">Recorriendo la comida ✨</span>
+                    <h2 class="text-5xl md:text-8xl font-black text-white italic leading-none uppercase mb-6 tracking-tighter">Cocinología</h2>
+                    <p class="text-sky-100 text-lg md:text-xl font-bold max-w-lg mb-8">Tengo 18 años y esta es mi guía con Inteligencia Artificial ✨ para viajar y comer por Europa.</p>
+                    <div class="flex gap-4">
+                        <button onclick="showSection('recipes')" class="bg-white text-sky-600 px-8 py-4 rounded-3xl font-black uppercase text-xs shadow-xl hover:scale-105 transition-transform">Ver Recetas</button>
+                        <button onclick="showSection('travel')" class="bg-sky-500/40 backdrop-blur-md text-white border-2 border-white/50 px-8 py-4 rounded-3xl font-black uppercase text-xs hover:bg-sky-500/60 transition-all">Blog Viajes</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="bg-white p-10 rounded-[2.5rem] shadow-xl card-hover cursor-pointer border border-sky-50" onclick="showSection('recipes')">
+                    <div class="bg-sky-50 w-16 h-16 rounded-2xl flex items-center justify-center text-sky-500 mb-6 shadow-inner"><i data-lucide="utensils-crossed" size="32"></i></div>
+                    <h3 class="text-xl font-black italic uppercase text-sky-900 mb-2">Recetario Real</h3>
+                    <p class="text-sky-400 text-sm font-bold">Usa la ✨ IA para adaptar cualquier plato a tu dieta o invitados.</p>
+                </div>
+                <div class="bg-sky-600 p-10 rounded-[2.5rem] shadow-xl card-hover cursor-pointer text-white overflow-hidden relative" onclick="openScanner()">
+                    <div class="relative z-10">
+                        <div class="bg-white/20 w-16 h-16 rounded-2xl flex items-center justify-center mb-6"><i data-lucide="scan" size="32"></i></div>
+                        <h3 class="text-xl font-black italic uppercase mb-2">Escáner Nutri</h3>
+                        <p class="text-sky-100 text-sm font-bold">Análisis profundo ✨ de macros con consejos personalizados.</p>
+                    </div>
+                    <i data-lucide="camera" class="absolute -bottom-4 -right-4 text-white/10" size="100"></i>
+                </div>
+                <div class="bg-white p-10 rounded-[2.5rem] shadow-xl card-hover cursor-pointer border border-sky-50" onclick="showSection('travel')">
+                    <div class="bg-sky-50 w-16 h-16 rounded-2xl flex items-center justify-center text-sky-500 mb-6 shadow-inner"><i data-lucide="map" size="32"></i></div>
+                    <h3 class="text-xl font-black italic uppercase text-sky-900 mb-2">Guía Foodie</h3>
+                    <p class="text-sky-400 text-sm font-bold">Genera ✨ itinerarios mágicos por las mejores ciudades de Europa.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION: RECIPES -->
+        <section id="recipes" class="hidden section-content space-y-12">
+            <div class="flex flex-col md:flex-row justify-between items-end gap-6">
+                <div>
+                    <h2 class="text-5xl font-black italic uppercase tracking-tighter text-sky-900 leading-none">Recetario Maestro</h2>
+                    <p class="text-sky-400 font-bold mt-2">Gramajes exactos y adaptación por ✨ IA.</p>
+                </div>
+                <div id="recipe-filters" class="flex flex-wrap gap-2 justify-end"></div>
+            </div>
+            <div id="recipe-grid" class="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-8"></div>
+        </section>
+
+        <!-- SECTION: TRAVEL -->
+        <section id="travel" class="hidden section-content space-y-12">
+            <div class="text-center max-w-2xl mx-auto">
+                <h2 class="text-5xl font-black italic uppercase tracking-tighter text-sky-900 mb-4 leading-none">Blog de Viajes</h2>
+                <p class="text-sky-400 font-bold">Mi aventura por 10 países con rutas generadas por ✨ IA.</p>
+            </div>
+            <div id="travel-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10"></div>
+        </section>
+
+        <!-- SECTION: ABOUT -->
+        <section id="about" class="hidden section-content space-y-12">
+            <div class="max-w-5xl mx-auto flex flex-col md:flex-row gap-16 items-center">
+                <div class="md:w-1/2 relative">
+                    <div class="absolute -top-6 -left-6 w-32 h-32 bg-sky-200 rounded-full -z-10 animate-pulse"></div>
+                    <div class="rounded-[3rem] overflow-hidden shadow-2xl border-8 border-white transform -rotate-2">
+                        <img src="https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=800&q=80" class="w-full aspect-[4/5] object-cover">
+                    </div>
+                </div>
+                <div class="md:w-1/2 space-y-8">
+                    <div class="space-y-2">
+                        <span class="bg-sky-500 text-white px-4 py-1 rounded-full text-[10px] font-black uppercase tracking-widest">Creadora</span>
+                        <h2 class="text-6xl font-black text-sky-900 italic uppercase leading-none tracking-tighter">Hola,<br/>soy Ainhoa</h2>
+                    </div>
+                    <p class="text-sky-800/80 font-bold text-lg leading-relaxed italic border-l-4 border-sky-200 pl-6">
+                        "Tengo 18 años y creo que la tecnología ✨ debe ayudarnos a disfrutar más de la vida. Cocinología es mi diario de abordo potenciado por inteligencia artificial."
+                    </p>
+                    <div class="grid grid-cols-3 gap-6">
+                        <div class="bg-white p-6 rounded-3xl text-center shadow-sm border border-sky-50">
+                            <span class="block text-3xl font-black text-sky-500">18</span>
+                            <span class="text-[9px] font-black text-sky-300 uppercase">Años</span>
+                        </div>
+                        <div class="bg-white p-6 rounded-3xl text-center shadow-sm border border-sky-50">
+                            <span class="block text-3xl font-black text-sky-600">10</span>
+                            <span class="text-[9px] font-black text-sky-300 uppercase">Países</span>
+                        </div>
+                        <div class="bg-white p-6 rounded-3xl text-center shadow-sm border border-sky-50">
+                            <span class="block text-3xl font-black text-sky-500">50+</span>
+                            <span class="text-[9px] font-black text-sky-300 uppercase">Recetas</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- MOBILE NAV -->
+    <div class="fixed bottom-6 left-1/2 -translate-x-1/2 bg-white/95 backdrop-blur-lg border border-sky-100 px-6 py-4 rounded-[2.5rem] shadow-2xl flex items-center gap-8 md:hidden z-40">
+        <button onclick="showSection('home')" class="p-3 text-sky-300 hover:text-sky-600"><i data-lucide="globe"></i></button>
+        <button onclick="showSection('recipes')" class="p-3 text-sky-300 hover:text-sky-600"><i data-lucide="utensils"></i></button>
+        <button onclick="openScanner()" class="p-4 bg-sky-500 text-white rounded-2xl -translate-y-6 shadow-xl shadow-sky-500/40"><i data-lucide="scan"></i></button>
+        <button onclick="showSection('travel')" class="p-3 text-sky-300 hover:text-sky-600"><i data-lucide="map"></i></button>
+        <button onclick="showSection('about')" class="p-3 text-sky-300 hover:text-sky-600"><i data-lucide="user"></i></button>
+    </div>
+
+    <!-- MODAL: RECIPE DETAIL -->
+    <div id="recipe-modal" class="fixed inset-0 bg-sky-900/80 backdrop-blur-md z-[60] hidden flex items-center justify-center p-4 overflow-y-auto">
+        <div class="bg-white rounded-[3rem] w-full max-w-4xl overflow-hidden shadow-2xl relative my-8 animate-in zoom-in duration-300">
+            <button onclick="closeRecipeModal()" class="absolute top-6 right-6 z-10 bg-sky-50 p-2 rounded-full text-sky-600 hover:bg-sky-100 transition-colors"><i data-lucide="x"></i></button>
+            <div id="recipe-modal-content" class="md:flex"></div>
+        </div>
+    </div>
+
+    <!-- MODAL: TRAVEL DETAIL -->
+    <div id="travel-modal" class="fixed inset-0 bg-white z-[60] hidden overflow-y-auto custom-scrollbar">
+        <div id="travel-modal-content"></div>
+    </div>
+
+    <!-- MODAL: AI RESPONSE -->
+    <div id="ai-modal" class="fixed inset-0 bg-sky-950/90 backdrop-blur-md z-[110] hidden flex items-center justify-center p-4 overflow-y-auto">
+        <div class="bg-white rounded-[3rem] w-full max-w-2xl overflow-hidden shadow-2xl relative p-10 animate-in slide-in-from-bottom duration-500">
+            <button onclick="closeAiModal()" class="absolute top-6 right-6 bg-sky-50 p-2 rounded-full text-sky-600 hover:bg-sky-100 transition-colors"><i data-lucide="x"></i></button>
+            <div class="flex items-center gap-4 mb-8">
+                <div class="bg-sky-500 p-3 rounded-2xl text-white shadow-lg"><i data-lucide="sparkles"></i></div>
+                <h3 id="ai-modal-title" class="text-2xl font-black text-sky-900 italic uppercase">Respuesta Mágica</h3>
+            </div>
+            <div id="ai-modal-body" class="ai-response-content custom-scrollbar max-h-[60vh] overflow-y-auto pr-4 text-sky-900 font-medium">
+                <!-- AI Content here -->
+            </div>
+            <div class="mt-8 pt-6 border-t border-sky-50 flex justify-between items-center text-[10px] font-black uppercase text-sky-300">
+                <span>Generado por Gemini AI ✨</span>
+                <span>Cocinología de Ainhoa</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- SCANNER -->
+    <div id="scanner-overlay" class="fixed inset-0 bg-sky-950/95 backdrop-blur-xl z-[100] hidden flex flex-col items-center justify-center p-6 text-white text-center">
+        <div class="relative w-80 h-80 mb-12">
+            <div class="absolute inset-0 border-4 border-sky-400/30 rounded-[3rem]"></div>
+            <div class="scan-line"></div>
+            <i data-lucide="camera" size="80" class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-sky-400/20"></i>
+        </div>
+        <h3 class="text-4xl font-black italic uppercase tracking-tighter mb-2">Escaneando Plato...</h3>
+        <p class="text-sky-400 font-bold animate-pulse text-lg mb-8">Introduce descripción para análisis real ✨</p>
+        <input type="text" id="scan-input" placeholder="Ej: Paella mixta con mucho arroz" class="bg-sky-900/50 border-2 border-sky-400/30 rounded-2xl px-6 py-4 w-full max-w-sm mb-6 text-white focus:outline-none focus:border-sky-400 font-bold">
+        <div class="flex gap-4">
+            <button onclick="analyzePlateAi()" class="bg-sky-500 hover:bg-sky-400 px-8 py-4 rounded-3xl font-black uppercase text-xs transition-colors shadow-lg shadow-sky-500/20">Analizar con IA ✨</button>
+            <button onclick="closeScanner()" class="text-white/50 hover:text-white uppercase text-[10px] font-black tracking-[0.3em] transition-colors">Cerrar</button>
+        </div>
+    </div>
+
+    <script>
+        const apiKey = "";
+        let currentFilter = 'Todas';
+
+        async function callGemini(prompt) {
+            const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-09-2025:generateContent?key=${apiKey}`;
+            const payload = {
+                contents: [{ parts: [{ text: prompt }] }],
+                systemInstruction: { parts: [{ text: "Eres Ainhoa, una experta cocinera y viajera de 18 años con un estilo juvenil, fresco y divertido. Te encanta el diseño 'chibi', las recetas con gramajes exactos y los itinerarios 'foodie'. Eres la creadora de Cocinología." }] }
+            };
+
+            for (let i = 0; i < 5; i++) {
+                try {
+                    const response = await fetch(url, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(payload)
+                    });
+                    if (!response.ok) throw new Error('API Error');
+                    const data = await response.json();
+                    return data.candidates?.[0]?.content?.parts?.[0]?.text || "¡Uy! Algo salió mal en la cocina mágica.";
+                } catch (error) {
+                    const delay = Math.pow(2, i) * 1000;
+                    await new Promise(r => setTimeout(r, delay));
+                }
+            }
+            return "Lo siento, la IA está de viaje ahora mismo. Inténtalo de nuevo más tarde.";
+        }
+
+        const recipes = [
+            {
+                id: 'it-1',
+                name: 'Pasta al Pesto Genovés',
+                category: 'Italiana',
+                origin: 'Génova, Italia',
+                calories: 460,
+                nutrients: { protein: '12g', carbs: '58g', fat: '22g' },
+                ingredients: ['320g Pasta', '50g Albahaca fresca', '15g Piñones', '2 dientes de Ajo', '70g Parmesano', '30g Pecorino', '100ml Aceite de oliva virgen', 'Sal gorda'],
+                steps: [
+                    'Lavar y secar la albahaca con cuidado.',
+                    'Majar el ajo con los piñones en mortero.',
+                    'Añadir la albahaca con granos de sal gorda.',
+                    'Incorporar los quesos rallados.',
+                    'Verter el aceite en hilo.',
+                    'Mezclar con la pasta al dente.'
+                ],
+                image: 'https://images.unsplash.com/photo-1473093226795-af9932fe5855?auto=format&fit=crop&w=800&q=80'
+            },
+            {
+                id: 'es-1',
+                name: 'Tortilla de Patatas Real',
+                category: 'Española',
+                origin: 'España',
+                calories: 480,
+                nutrients: { protein: '15g', carbs: '32g', fat: '35g' },
+                ingredients: ['800g Patatas', '6 Huevos grandes', '1 Cebolla blanca', '500ml Aceite de oliva', 'Sal al gusto'],
+                steps: [
+                    'Cortar patatas y cebolla finas.',
+                    'Freír a fuego lento 20 min.',
+                    'Mezclar con huevos batidos y reposar.',
+                    'Cuajar en sartén muy caliente 1 min por lado.'
+                ],
+                image: null
+            },
+            {
+                id: 'fr-1',
+                name: 'Quiche Lorraine Clásica',
+                category: 'Francesa',
+                origin: 'Lorena, Francia',
+                calories: 510,
+                nutrients: { protein: '18g', carbs: '25g', fat: '38g' },
+                ingredients: ['1 Base masa quebrada', '200g Bacon', '200ml Nata líquida', '3 Huevos', '100g Queso Gruyère', 'Nuez moscada'],
+                steps: [
+                    'Hornear masa vacía 10 min.',
+                    'Dorar bacon en sartén.',
+                    'Batir huevos con nata y especias.',
+                    'Colocar bacon y queso, verter mezcla.',
+                    'Hornear 30 min.'
+                ],
+                image: 'https://images.unsplash.com/photo-1627308595229-7830a5c91f9f?auto=format&fit=crop&w=800&q=80'
+            }
+            // ... otras recetas existentes ...
+        ];
+
+        const travelSpots = [
+            { 
+                id: 'sp', country: 'España', desc: 'El corazón de la dieta mediterránea.', 
+                image: 'https://images.unsplash.com/photo-1543783232-af9942f4a472?auto=format&fit=crop&w=800&q=80', 
+                guide: { 
+                    intro: 'España es tapeo, alegría y sol. Las cenas son tarde y los museos son patrimonio mundial.', 
+                    emblematic: [{name:'Sagrada Familia', desc:'Obra maestra de Gaudí.'}, {name:'Plaza Mayor', desc:'El sitio más castizo de Madrid.'}], 
+                    iconic: [{name:'Museo del Prado', desc:'Imprescindible para ver a Velázquez.'}, {name:'Fuente de Cibeles', desc:'Icono madrileño.'}],
+                    food: 'Jamón Ibérico, Paella, Tortilla de Patatas.',
+                    tips: 'Evita los restaurantes con fotos de paella en la puerta.' 
+                } 
+            },
+            { 
+                id: 'it', country: 'Italia', desc: 'Arte, historia y pasta perfecta.', 
+                image: 'https://images.unsplash.com/photo-1516483638261-f4dbaf036963?auto=format&fit=crop&w=800&q=80', 
+                guide: { 
+                    intro: 'Un museo al aire libre. Cada región tiene su orgullo culinario y artístico.', 
+                    emblematic: [{name:'Coliseo Romano', desc:'Icono del Imperio.'}, {name:'Torre de Pisa', desc:'Donde todos nos hacemos la misma foto.'}], 
+                    iconic: [{name:'Galería Uffizi', desc:'Arte renacentista en Florencia.'}, {name:'Fontana di Trevi', desc:'Tira una moneda.'}],
+                    food: 'Pasta al Pesto, Pizza Napoletana, Gelato.',
+                    tips: 'Pide el café en la barra si quieres precio local.' 
+                } 
+            }
+            // ... otros países existentes ...
+        ];
+
+        function showSection(id) {
+            document.querySelectorAll('.section-content').forEach(s => s.classList.add('hidden'));
+            document.getElementById(id).classList.remove('hidden');
+            window.scrollTo(0, 0);
+        }
+
+        function filterRecipes(cat) {
+            currentFilter = cat;
+            renderRecipes();
+        }
+
+        function renderRecipes() {
+            const grid = document.getElementById('recipe-grid');
+            const filters = document.getElementById('recipe-filters');
+            const cats = ['Todas', ...new Set(recipes.map(r => r.category))];
+            
+            filters.innerHTML = cats.map(c => `
+                <button onclick="filterRecipes('${c}')" class="px-5 py-2.5 rounded-2xl text-[10px] font-black uppercase border transition-all ${currentFilter === c ? 'bg-sky-600 text-white border-sky-600 shadow-lg' : 'border-sky-100 hover:bg-sky-50 text-sky-400'}">${c}</button>
+            `).join('');
+
+            const display = currentFilter === 'Todas' ? recipes : recipes.filter(r => r.category === currentFilter);
+            grid.innerHTML = display.map(r => `
+                <div class="bg-white rounded-[2.5rem] overflow-hidden shadow-sm hover:shadow-2xl transition-all cursor-pointer border border-sky-50 card-hover group" onclick='openRecipeModal(${JSON.stringify(r)})'>
+                    <div class="h-56 relative overflow-hidden bg-sky-50 flex items-center justify-center">
+                        ${r.image ? `<img src="${r.image}" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">` : `<div class="flex flex-col items-center text-sky-200"><i data-lucide="image-off" size="48"></i><span class="text-[8px] font-black mt-2 uppercase">Imagen real próximamente</span></div>`}
+                        <span class="absolute top-4 left-4 bg-white/90 px-3 py-1 rounded-full text-[9px] font-black uppercase text-sky-600 shadow-sm">${r.category}</span>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-black text-sky-900 uppercase italic mb-4 leading-tight">${r.name}</h3>
+                        <div class="flex justify-between items-center text-[10px] font-black uppercase tracking-widest pt-4 border-t border-sky-50">
+                            <span class="text-orange-400 flex items-center"><i data-lucide="flame" size="14" class="mr-1"></i> ${r.calories} kcal</span>
+                            <span class="text-sky-300 group-hover:text-sky-600">Ver Detalles</span>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+            lucide.createIcons();
+        }
+
+        function openRecipeModal(r) {
+            const m = document.getElementById('recipe-modal');
+            const c = document.getElementById('recipe-modal-content');
+            c.innerHTML = `
+                <div class="md:w-1/2 h-80 md:h-auto overflow-hidden bg-sky-50 flex items-center justify-center">
+                    ${r.image ? `<img src="${r.image}" class="w-full h-full object-cover">` : `<i data-lucide="image-off" size="84" class="text-sky-100"></i>`}
+                </div>
+                <div class="md:w-1/2 p-10 md:p-14 overflow-y-auto max-h-[85vh] custom-scrollbar">
+                    <span class="text-[9px] font-black text-sky-300 uppercase tracking-[0.3em] mb-2 block">Origen: ${r.origin}</span>
+                    <h2 class="text-4xl font-black italic uppercase text-sky-900 mb-8 leading-none">${r.name}</h2>
+                    
+                    <div class="flex flex-wrap gap-4 mb-8">
+                        <button onclick="adaptRecipeAi('${r.name}', 'Vegano')" class="bg-sky-50 text-sky-600 px-4 py-2 rounded-2xl text-[10px] font-black uppercase hover:bg-sky-500 hover:text-white transition-all">Adaptar Vegano ✨</button>
+                        <button onclick="adaptRecipeAi('${r.name}', 'Bajo en Carbohidratos')" class="bg-sky-50 text-sky-600 px-4 py-2 rounded-2xl text-[10px] font-black uppercase hover:bg-sky-500 hover:text-white transition-all">Adaptar Keto ✨</button>
+                        <button onclick="adaptRecipeAi('${r.name}', 'Para 10 personas')" class="bg-sky-50 text-sky-600 px-4 py-2 rounded-2xl text-[10px] font-black uppercase hover:bg-sky-500 hover:text-white transition-all">Para 10 PAX ✨</button>
+                    </div>
+
+                    <div class="grid grid-cols-3 gap-4 mb-10 pb-10 border-b border-sky-50 text-center">
+                        <div><p class="text-[8px] font-black text-sky-300 uppercase mb-1">Calorías</p><p class="text-xl font-black text-orange-500">${r.calories}</p></div>
+                        <div><p class="text-[8px] font-black text-sky-300 uppercase mb-1">Proteínas</p><p class="text-xl font-black text-sky-900">${r.nutrients.protein}</p></div>
+                        <div><p class="text-[8px] font-black text-sky-300 uppercase mb-1">Grasas</p><p class="text-xl font-black text-sky-900">${r.nutrients.fat}</p></div>
+                    </div>
+                    <div class="space-y-12">
+                        <section>
+                            <h4 class="text-lg font-black uppercase italic mb-6 flex items-center"><i data-lucide="scale" size="20" class="mr-3 text-sky-500"></i> Ingredientes</h4>
+                            <ul class="space-y-3">
+                                ${r.ingredients.map(ing => `<li class="flex items-center text-sky-800 text-sm font-medium"><div class="w-2 h-2 rounded-full bg-sky-200 mr-4"></div>${ing}</li>`).join('')}
+                            </ul>
+                        </section>
+                        <section>
+                            <h4 class="text-lg font-black uppercase italic mb-6 flex items-center"><i data-lucide="clock" size="20" class="mr-3 text-sky-500"></i> Preparación</h4>
+                            <div class="space-y-8">
+                                ${r.steps.map((s,i) => `<div class="flex gap-6"><span class="text-sky-100 font-black italic text-4xl leading-none">0${i+1}</span><p class="text-sm font-bold text-sky-900 leading-relaxed">${s}</p></div>`).join('')}
+                            </div>
+                        </section>
+                    </div>
+                </div>
+            `;
+            m.classList.remove('hidden');
+            document.body.classList.add('modal-open');
+            lucide.createIcons();
+        }
+
+        async function adaptRecipeAi(name, adaptation) {
+            openAiModal(`Adaptando ${name}... ✨`, "Espera un momento, estoy ajustando la cocina mágica...");
+            const prompt = `Adapta la receta de '${name}' para que sea '${adaptation}'. Mantén el estilo de Ainhoa, incluye gramajes exactos y pasos detallados. Devuelve el contenido en formato Markdown amigable.`;
+            const result = await callGemini(prompt);
+            updateAiModal(result);
+        }
+
+        function closeRecipeModal() {
+            document.getElementById('recipe-modal').classList.add('hidden');
+            document.body.classList.remove('modal-open');
+        }
+
+        function renderTravel() {
+            const grid = document.getElementById('travel-grid');
+            grid.innerHTML = travelSpots.map(t => `
+                <div class="cursor-pointer group" onclick='openTravelModal(${JSON.stringify(t)})'>
+                    <div class="relative h-[500px] rounded-[3rem] overflow-hidden shadow-xl border-4 border-white transform transition duration-500 group-hover:-translate-y-3">
+                        <img src="${t.image}" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-[2s]">
+                        <div class="absolute inset-0 bg-gradient-to-t from-sky-950 via-transparent p-12 flex flex-col justify-end">
+                            <h3 class="text-5xl font-black text-white italic uppercase tracking-tighter">${t.country}</h3>
+                            <div class="mt-4 flex gap-2">
+                                <span class="bg-white/20 backdrop-blur-md px-3 py-1 rounded-full text-[8px] font-black uppercase text-white border border-white/20">Ver Guía ✨</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+            lucide.createIcons();
+        }
+
+        function openTravelModal(t) {
+            const m = document.getElementById('travel-modal');
+            const c = document.getElementById('travel-modal-content');
+            c.innerHTML = `
+                <div class="max-w-5xl mx-auto p-6 md:p-16">
+                    <button onclick="closeTravelModal()" class="mb-12 text-sky-600 font-black text-[10px] uppercase tracking-widest flex items-center hover:translate-x-[-4px] transition-transform"><i data-lucide="arrow-left" class="mr-3"></i> Volver a los destinos</button>
+                    <div class="relative h-[500px] rounded-[4rem] overflow-hidden mb-16 shadow-2xl border-4 border-white">
+                        <img src="${t.image}" class="w-full h-full object-cover">
+                        <div class="absolute inset-0 bg-gradient-to-t from-sky-950 p-12 flex flex-col justify-end">
+                            <h2 class="text-7xl font-black text-white italic uppercase tracking-tighter leading-none">${t.country}</h2>
+                            <p class="text-sky-300 font-bold text-xl mt-6 max-w-xl">${t.desc}</p>
+                            <button onclick="generateItineraryAi('${t.country}')" class="mt-8 bg-sky-500 hover:bg-sky-400 text-white px-8 py-4 rounded-3xl font-black uppercase text-xs w-fit transition-all shadow-xl">Planificar Itinerario 3 Días ✨</button>
+                        </div>
+                    </div>
+                    <div class="grid md:grid-cols-3 gap-16">
+                        <div class="md:col-span-2 space-y-16">
+                            <section>
+                                <h3 class="text-3xl font-black italic uppercase text-sky-900 mb-10 flex items-center border-b-4 border-sky-100 pb-4">Guía Ainhoa</h3>
+                                <p class="text-sky-800 text-lg font-medium leading-relaxed mb-12">${t.guide.intro}</p>
+                                
+                                <div class="grid md:grid-cols-2 gap-8">
+                                    <div class="space-y-8">
+                                        <h4 class="text-xl font-black italic text-sky-600 flex items-center uppercase"><i data-lucide="map-pin" class="mr-3"></i> Emblemáticos</h4>
+                                        <div class="space-y-4">
+                                            ${t.guide.emblematic.map(s => `
+                                                <div class="bg-sky-50 p-6 rounded-[2rem] border border-sky-100">
+                                                    <h5 class="font-black text-sky-950 uppercase text-sm">${s.name}</h5>
+                                                    <p class="text-xs font-medium text-sky-600 mt-2">${s.desc}</p>
+                                                </div>
+                                            `).join('')}
+                                        </div>
+                                    </div>
+                                    <div class="space-y-8">
+                                        <h4 class="text-xl font-black italic text-sky-600 flex items-center uppercase"><i data-lucide="palmtree" class="mr-3"></i> Icónicos</h4>
+                                        <div class="space-y-4">
+                                            ${t.guide.iconic.map(s => `
+                                                <div class="bg-white p-6 rounded-[2rem] border border-sky-100 shadow-sm">
+                                                    <h5 class="font-black text-sky-950 uppercase text-sm">${s.name}</h5>
+                                                    <p class="text-xs font-medium text-sky-600 mt-2">${s.desc}</p>
+                                                </div>
+                                            `).join('')}
+                                        </div>
+                                    </div>
+                                </div>
+                            </section>
+                            <section>
+                                <h3 class="text-3xl font-black italic uppercase text-sky-900 mb-8 flex items-center"><i data-lucide="utensils" class="mr-3 text-sky-500"></i> Qué comer sí o sí</h3>
+                                <div class="flex flex-wrap gap-4">
+                                    ${t.guide.food.split(',').map(f => `<span class="bg-sky-100 px-8 py-3 rounded-2xl font-black text-sky-700 uppercase text-[10px] tracking-widest">${f.trim()}</span>`).join('')}
+                                </div>
+                            </section>
+                        </div>
+                        <div class="space-y-8">
+                            <div class="bg-sky-900 text-white p-12 rounded-[3rem] h-fit shadow-2xl sticky top-8">
+                                <div class="bg-white/10 w-12 h-12 rounded-2xl flex items-center justify-center mb-6"><i data-lucide="lightbulb" class="text-sky-300"></i></div>
+                                <h4 class="text-2xl font-black italic uppercase mb-6">Tip de Ainhoa</h4>
+                                <p class="text-sky-100 font-bold italic text-base leading-relaxed">"${t.guide.tips}"</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+            m.classList.remove('hidden');
+            document.body.classList.add('modal-open');
+            lucide.createIcons();
+        }
+
+        async function generateItineraryAi(country) {
+            openAiModal(`Planificando Itinerario por ${country}... ✨`, "Buscando los mejores rincones foodie y spots de fotos...");
+            const prompt = `Crea un itinerario de 3 días para un viaje juvenil y foodie por ${country}. Incluye spots de Instagram, restaurantes icónicos y tips de supervivencia (colas, transporte). Devuelve el contenido en formato Markdown.`;
+            const result = await callGemini(prompt);
+            updateAiModal(result);
+        }
+
+        function closeTravelModal() {
+            document.getElementById('travel-modal').classList.add('hidden');
+            document.body.classList.remove('modal-open');
+        }
+
+        function openScanner() {
+            document.getElementById('scanner-overlay').classList.remove('hidden');
+        }
+
+        async function analyzePlateAi() {
+            const input = document.getElementById('scan-input').value;
+            if (!input) {
+                alert("Por favor, describe qué plato estás viendo para que pueda analizarlo.");
+                return;
+            }
+            openAiModal(`Analizando Plato... ✨`, "Calculando macros y buscando curiosidades gastronómicas...");
+            const prompt = `Analiza nutricionalmente este plato: '${input}'. Dame una estimación de calorías, proteínas, grasas y carbohidratos. Añade un consejo de Ainhoa sobre si vale la pena o cómo equilibrarlo. Devuelve en Markdown.`;
+            const result = await callGemini(prompt);
+            updateAiModal(result);
+        }
+
+        function closeScanner() {
+            document.getElementById('scanner-overlay').classList.add('hidden');
+        }
+
+        // AI MODAL HELPERS
+        function openAiModal(title, message) {
+            document.getElementById('ai-modal-title').innerText = title;
+            document.getElementById('ai-modal-body').innerHTML = `<div class="flex flex-col items-center justify-center py-10"><div class="animate-spin text-sky-500 mb-4"><i data-lucide="sparkles" size="48"></i></div><p class="text-sky-400 font-bold">${message}</p></div>`;
+            document.getElementById('ai-modal').classList.remove('hidden');
+            lucide.createIcons();
+        }
+
+        function updateAiModal(content) {
+            document.getElementById('ai-modal-body').innerHTML = marked.parse(content);
+        }
+
+        function closeAiModal() {
+            document.getElementById('ai-modal').classList.add('hidden');
+        }
+
+        window.onload = () => {
+            renderRecipes();
+            renderTravel();
+            lucide.createIcons();
+        }
+    </script>
+</body>
+</html>
